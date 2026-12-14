@@ -1,6 +1,6 @@
 {
-  "name": "협력용 중고폰 매입가",
-  "short_name": "중고폰 단가표",
+  "name": "JVM",
+  "short_name": "JVM",
   "description": "협력용 중고폰 매입 단가표",
   "lang": "ko",
   "start_url": "./",

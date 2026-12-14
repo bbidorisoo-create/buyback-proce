@@ -14,7 +14,8 @@ import pathlib
 
 HEAD_ANCHOR = '<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">\n<title>협력용 중고폰 매입가</title>'
 
-HEAD_ADD = HEAD_ANCHOR + """
+# 원본(단가표 시트)은 매입가 제목 그대로 두고, 패치 결과의 문서 제목만 앱 이름(JVM)으로 바꿉니다.
+HEAD_ADD = HEAD_ANCHOR.replace('<title>협력용 중고폰 매입가</title>', '<title>JVM</title>') + """
 <meta name="description" content="협력용 중고폰 매입 단가표">
 <link rel="manifest" href="./manifest.json">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
@@ -24,7 +25,7 @@ HEAD_ADD = HEAD_ANCHOR + """
 <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="중고폰 단가표">
+<meta name="apple-mobile-web-app-title" content="JVM">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <script>
   /* 이 페이지가 GitHub Pages 같은 정적 호스팅에서 열렸는지 표시합니다.
