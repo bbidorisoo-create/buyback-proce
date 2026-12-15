@@ -931,13 +931,13 @@ html, body {
   color: var(--muted);
   text-align: center;
 }
-/* 비교 카드 안의 GSM 박스 */
+/* 비교 카드 안의 GSM 박스 — 카드 맨 아래(표·차감·비고 다음)에 붙는다 */
 .gsm-box {
   background: var(--gsm-bg);
   border: 1px solid var(--gsm-border);
   border-radius: 10px;
   padding: 8px 10px;
-  margin-bottom: 9px;
+  margin-top: 9px;
 }
 .gsm-box-head {
   display: flex;
@@ -2293,7 +2293,6 @@ function renderCompare() {
         </div>
       </div>
       ${jmHtml}
-      ${gsmHtml}
       ${rows.length ? `<table class="v-table">
         <thead>
           <tr><th>판매처</th><th>A급(마진)</th><th>A-급</th><th>B+급</th><th title="원본 4번째 단가 열 — 초이스 아이폰은 B+ 배터리미달, SM 아이폰은 배터리무관(B+▼), 그 외는 B급">B급</th><th>액파·통(마진)</th></tr>
@@ -2304,6 +2303,7 @@ function renderCompare() {
       ${dedBoxes}
       ${mtHtml}
       ${notes.length ? `<div class="card-note">${notes.join('<br>')}</div>` : ''}
+      ${gsmHtml}
     </div>`;
   }).join('');
 
