@@ -436,9 +436,10 @@ html, body {
 .jm-vals {
   display: flex;
   flex: 1 1 100%;
-  justify-content: space-between;
+  justify-content: flex-start;
   align-items: baseline;
-  gap: 4px 10px;
+  flex-wrap: wrap;
+  gap: 4px 16px; /* A급·중고를 양끝으로 벌리지 않고 나란히 붙여서 */
   font-size: 18px;
   font-weight: 800;
   line-height: 1.15;
@@ -462,14 +463,19 @@ html, body {
   margin-top: 7px;
   padding-top: 6px;
   border-top: 1px dashed var(--border);
-  font-size: 11px;
-  line-height: 1.45;
-  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: #334155;
+  word-break: keep-all;
+}
+@media (prefers-color-scheme: dark) {
+  .jm-ded { color: #cbd5e1; }
 }
 .jm-ded .jm-ded-label {
   display: inline-block;
-  margin-right: 5px;
-  font-size: 10.5px;
+  margin-right: 6px;
+  font-size: 12px;
   font-weight: 700;
   color: #0369a1;
 }
@@ -477,7 +483,7 @@ html, body {
   .jm-ded .jm-ded-label { color: #7dd3fc; }
 }
 .jm-ded .jm-ded-sep {
-  margin: 0 4px;
+  margin: 0 2px;
   opacity: 0.55;
 }
 /* 민팃 ATM 참고 시세 */
@@ -2210,7 +2216,7 @@ function renderCompare() {
 
     // 아이폰은 비전 매입금액 바로 아래에 액파·뒷파 등 차감금액을 작게 함께 보여준다
     const jmDedHtml = (jm && item.cat === 'iphone' && jm.note)
-      ? `<div class="jm-ded"><span class="jm-ded-label">차감(만원)</span> ${String(jm.note).split('·').map(t => t.trim()).filter(Boolean).join("<span class='jm-ded-sep'>·</span>")}</div>`
+      ? `<div class="jm-ded"><span class="jm-ded-label">차감(만원)</span> ${String(jm.note).split('·').map(t => t.trim()).filter(Boolean).join(" <span class='jm-ded-sep'>·</span> ")}</div>`
       : '';
 
     const jmHtml = jm ? `<div class="jm-box">
