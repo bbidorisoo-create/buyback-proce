@@ -781,6 +781,219 @@ html, body {
   .chk-warn { background: #450a0a; border-color: #991b1b; color: #fecaca; }
 }
 
+/* ===== 📦 GSM 가개통 탭 ===== */
+:root {
+  --gsm: #047857;
+  --gsm-bg: #ecfdf5;
+  --gsm-border: #a7f3d0;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --gsm: #6ee7b7;
+    --gsm-bg: rgba(16, 185, 129, 0.14);
+    --gsm-border: #065f46;
+  }
+}
+.gsm-banner {
+  background: var(--gsm-bg);
+  border: 1px solid var(--gsm-border);
+  border-radius: 14px;
+  padding: 11px 13px;
+  margin-bottom: 10px;
+}
+.gsm-banner .gsm-banner-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.gsm-banner .gsm-banner-title { font-size: 15px; font-weight: 800; color: var(--gsm); }
+.gsm-banner .gsm-banner-date { font-size: 11px; font-weight: 700; color: var(--gsm); opacity: 0.85; }
+.gsm-banner .gsm-banner-meta {
+  margin-top: 5px;
+  font-size: 11.5px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+.gsm-banner .gsm-banner-meta a { color: var(--gsm); font-weight: 700; text-decoration: none; }
+.gsm-warn {
+  background: var(--inv-bg);
+  color: var(--inv);
+  border-radius: 10px;
+  padding: 7px 10px;
+  font-size: 11.5px;
+  font-weight: 700;
+  margin-bottom: 9px;
+}
+.gsm-list { display: grid; gap: 9px; }
+.gsm-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 11px 12px;
+  box-shadow: var(--shadow);
+  min-width: 0;
+}
+.gsm-card-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.gsm-model { font-size: 14.5px; font-weight: 700; line-height: 1.3; }
+.gsm-model .gsm-cap {
+  margin-left: 5px;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.gsm-cat-tag {
+  flex: 0 0 auto;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--muted);
+  background: var(--surface-2);
+  border-radius: 999px;
+  padding: 2px 8px;
+  white-space: nowrap;
+}
+.gsm-prices { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+.gsm-prices.one { grid-template-columns: 1fr; }
+.gsm-col { border-radius: 9px; padding: 7px 9px; min-width: 0; }
+.gsm-col.open { background: var(--surface-2); }
+.gsm-col.sealed { background: var(--gsm-bg); border: 1px solid var(--gsm-border); }
+.gsm-col-head { font-size: 10.5px; font-weight: 800; color: var(--muted); margin-bottom: 3px; }
+.gsm-col.sealed .gsm-col-head { color: var(--gsm); }
+.gsm-main {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 16px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.gsm-colors {
+  margin: 3px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+  font-size: 11px;
+  color: var(--muted);
+}
+.gsm-colors b {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-weight: 700;
+  color: var(--text);
+  margin-left: 2px;
+}
+.gsm-badges { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+.gsm-badge {
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--surface-2);
+  color: var(--muted);
+}
+.gsm-badge.ship { background: #e0f2fe; color: #0369a1; }
+@media (prefers-color-scheme: dark) { .gsm-badge.ship { background: #0c4a6e; color: #7dd3fc; } }
+.gsm-badge.minus { background: var(--inv-bg); color: var(--inv); }
+.gsm-badge.plus { background: var(--win-bg); color: var(--win); }
+.gsm-sub { margin-top: 6px; font-size: 11px; color: var(--muted); }
+.gsm-rules { display: grid; gap: 9px; margin-top: 14px; }
+.gsm-rule-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 11px 12px;
+  box-shadow: var(--shadow);
+}
+.gsm-rule-card h4 {
+  margin: 0 0 6px;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--text);
+}
+.gsm-rule-card h4 span { color: var(--muted); font-weight: 600; font-size: 10.5px; margin-left: 4px; }
+.gsm-rule-card ul { margin: 0; padding-left: 16px; font-size: 12px; line-height: 1.65; }
+.gsm-rule-card li + li { margin-top: 2px; }
+.gsm-rule-card.store { background: var(--gsm-bg); border-color: var(--gsm-border); }
+.gsm-rule-card.store h4 { color: var(--gsm); }
+.gsm-rule-card.store p { margin: 0; font-size: 12px; line-height: 1.6; }
+.gsm-rule-card.store a { color: var(--gsm); font-weight: 700; text-decoration: none; }
+.gsm-foot {
+  margin-top: 10px;
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--muted);
+  text-align: center;
+}
+/* 비교 카드 안의 GSM 박스 */
+.gsm-box {
+  background: var(--gsm-bg);
+  border: 1px solid var(--gsm-border);
+  border-radius: 10px;
+  padding: 8px 10px;
+  margin-bottom: 9px;
+}
+.gsm-box-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+.gsm-box-label { font-size: 11.5px; font-weight: 700; color: var(--gsm); }
+.gsm-box-unit { font-size: 10.5px; color: var(--muted); white-space: nowrap; }
+.gsm-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 1px 9px; font-size: 11px; line-height: 1.5; }
+.gsm-line + .gsm-line { margin-top: 4px; padding-top: 4px; border-top: 1px dashed var(--gsm-border); }
+.gsm-line-cap {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--gsm);
+}
+.gsm-seg { color: var(--text); min-width: 0; }
+.gsm-seg em {
+  font-style: normal;
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--gsm);
+  margin-right: 3px;
+}
+.gsm-seg.sub { flex: 1 0 100%; color: var(--muted); font-size: 10.5px; }
+.gsm-box-badges { margin-top: 5px; font-size: 10.5px; color: var(--muted); line-height: 1.5; }
+/* 비교 탭: GSM에도 검색 결과가 있을 때 안내 */
+.gsm-hint {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 7px 10px;
+  border-radius: 10px;
+  background: var(--gsm-bg);
+  border: 1px solid var(--gsm-border);
+  font-size: 11.5px;
+  color: var(--text);
+}
+.gsm-hint b { color: var(--gsm); }
+.gsm-hint-btn {
+  flex: 0 0 auto;
+  border: 1px solid var(--gsm-border);
+  background: var(--surface);
+  color: var(--gsm);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 3px 9px;
+  cursor: pointer;
+}
+
 </style>
 </head>
 <body>
@@ -796,6 +1009,7 @@ html, body {
   <div class="tabs">
     <button class="tab-btn active" data-tab="compare">기종별 비교</button>
     <button class="tab-btn" data-tab="vendors">업체별 전체표</button>
+    <button class="tab-btn" data-tab="gsm">📦 GSM 가개통</button>
     <button class="tab-btn" data-tab="mintit">🏧 민팃 ATM</button>
     <button class="tab-btn" data-tab="checklist">✅ 검수 체크리스트</button>
   </div>
@@ -823,6 +1037,7 @@ html, body {
       <span id="compareCount">로딩 중...</span>
       <span>상단 = 비전모바일 매입기준 · 아래 = 판매처(마진)</span>
     </div>
+    <div id="gsmHint" class="gsm-hint" role="note"></div>
     <div id="compareGrid" class="grid"></div>
     <button id="compareMore" class="more-btn" style="display:none">더 보기</button>
   </div>
@@ -837,6 +1052,65 @@ html, body {
     </div>
     <div id="vendorInfo"></div>
     <div id="vendorTableWrap" class="full-table-wrap"></div>
+  </div>
+
+  <div id="gsmView" style="display:none">
+    <div class="gsm-banner">
+      <div class="gsm-banner-top">
+        <span class="gsm-banner-title">📦 GSM 가개통 · 미개봉</span>
+        <span class="gsm-banner-date">12월 15일 단가</span>
+      </div>
+      <div class="gsm-banner-meta">
+        신도림 테크노마트 9층 77번 기둥 (서울 구로구 새말로 97)<br>
+        오전 10시 30분 ~ 오후 8시 · <a href="tel:010-3772-6884">010-3772-6884</a><br>
+        한대 한대 소중히 받겠습니다.
+      </div>
+    </div>
+    <div class="gsm-warn">*** 휴대폰 대출 / 사용제한 / 분실 / 매입불가 ***</div>
+    <div class="chips" id="gsmChips">
+      <button class="chip active" data-g="all">전체</button>
+      <button class="chip" data-g="apple">애플</button>
+      <button class="chip" data-g="samsung">삼성</button>
+      <button class="chip" data-g="low">삼성저가</button>
+      <button class="chip" data-g="tablet">태블릿</button>
+      <button class="chip" data-g="wearable">웨어러블</button>
+    </div>
+    <div class="stats-bar">
+      <span id="gsmCount">로딩 중...</span>
+      <span>단위: 만원 · 개봉 / 미개봉</span>
+    </div>
+    <div id="gsmList" class="gsm-list"></div>
+    <button id="gsmMore" class="more-btn" style="display:none">더 보기</button>
+
+    <div class="gsm-rules">
+      <div class="gsm-rule-card">
+        <h4>🍎 아이폰 차감</h4>
+        <ul>
+          <li>완충 3~5회 <b>-5</b></li>
+          <li>활성 20일~45일 <b>-5</b></li>
+        </ul>
+      </div>
+      <div class="gsm-rule-card">
+        <h4>📱 삼성 차감</h4>
+        <ul>
+          <li>30만원 이상 기종 개통 1개월 이상 <b>-1</b> / 2~3개월 <b>-3</b></li>
+          <li>30만원 이하 기종 개통 3개월 이상 <b>-0.5</b> / 4~6개월 <b>-1</b></li>
+        </ul>
+      </div>
+      <div class="gsm-rule-card">
+        <h4>공통 제한사항</h4>
+        <ul>
+          <li>플립·폴드·S시리즈 최초통화 1개월 이내만 매입</li>
+          <li>아이폰 활성 2개월 / 삼성·LG 6개월 이상 매입불가</li>
+          <li>태블릿 속지 필수</li>
+        </ul>
+      </div>
+      <div class="gsm-rule-card store">
+        <h4>🏬 매장 안내</h4>
+        <p>서울 구로구 새말로 97<br>신도림 테크노마트 <b>9층 77번 기둥</b><br>오전 10시 30분 ~ 오후 8시<br><a href="tel:010-3772-6884">010-3772-6884</a> 한대 한대 소중히 받겠습니다.</p>
+      </div>
+      <div class="gsm-foot">단가표에 없는 기종은 문의 주세요<br>법적인 문제가 있는 제품은 절대 매입하지 않습니다</div>
+    </div>
   </div>
 
   <div id="mintitView" style="display:none">
@@ -1356,6 +1630,327 @@ let activeCat = sessionStorage.getItem('cat') || 'all';
 let activeVendor = sessionStorage.getItem('vendor') || 'choice';
 let compareLimit = 40;
 
+/* ============================================================
+   📦 GSM 가개통 전용 탭 + 비교 카드 연동 (12/15 단가표)
+   원본: work/gsm_2026_12_15.txt · 숫자·색상·차감조건을 그대로 옮긴 내장 데이터
+   ============================================================ */
+const GSM_DATA = {"date":"12/15","title":"모바일 GSM","items":[{"cat":"apple","name":"아이폰18 PRO","cap":"256G","open":{"colors":[{"n":"버건디","p":"161"},{"n":"글레이셔","p":"161"},{"n":"블랙","p":"160.5"},{"n":"실버","p":"160.5"}]},"sealed":{"base":null,"colors":[{"n":"버건디","p":"169.5"},{"n":"글레이셔","p":"169.5"},{"n":"블랙","p":"169"},{"n":"실버","p":"169"}]},"badges":["개봉 비활성 -1","택배도착단가"]},{"cat":"apple","name":"아이폰18 PRO","cap":"512G","open":{"colors":[{"n":"버건디","p":"188"},{"n":"글레이셔","p":"188"},{"n":"블랙","p":"187.5"},{"n":"실버","p":"187.5"}]},"sealed":{"base":null,"colors":[{"n":"버건디","p":"201"},{"n":"글레이셔","p":"200.5"},{"n":"블랙","p":"200.5"},{"n":"실버","p":"200.5"}]},"badges":["개봉 비활성 -1","택배도착단가"]},{"cat":"apple","name":"아이폰18 PRO","cap":"1T","open":{"colors":[{"n":"버건디","p":"232.5"},{"n":"글레이셔","p":"232.5"},{"n":"블랙","p":"232"},{"n":"실버","p":"232"}]},"sealed":{"base":null,"colors":[{"n":"버건디","p":"249.5"},{"n":"글레이셔","p":"248.5"},{"n":"블랙","p":"248"},{"n":"실버","p":"248"}]},"badges":["개봉 비활성 -1","택배도착단가"]},{"cat":"apple","name":"아이폰18 PRO MAX","cap":"256G","open":{"colors":[{"n":"버건디","p":"181"},{"n":"글레이셔","p":"177"},{"n":"블랙","p":"174"},{"n":"실버","p":"174.5"}]},"sealed":{"base":null,"colors":[{"n":"버건디","p":"189"},{"n":"글레이셔","p":"186.5"},{"n":"블랙","p":"182.5"},{"n":"실버","p":"185"}]},"badges":["개봉 비활성 -1","택배도착단가"]},{"cat":"apple","name":"아이폰18 PRO MAX","cap":"512G","open":{"colors":[{"n":"버건디","p":"206.5"},{"n":"글레이셔","p":"205"},{"n":"블랙","p":"200"},{"n":"실버","p":"204.5"}]},"sealed":{"base":null,"colors":[{"n":"버건디","p":"215.5"},{"n":"글레이셔","p":"215.5"},{"n":"블랙","p":"210"},{"n":"실버","p":"215"}]},"badges":["개봉 비활성 -1","택배도착단가"]},{"cat":"apple","name":"아이폰18 PRO MAX","cap":"1T","open":{"colors":[{"n":"버건디","p":"258"},{"n":"글레이셔","p":"257.5"},{"n":"블랙","p":"257"},{"n":"실버","p":"257"}]},"sealed":{"base":null,"colors":[{"n":"버건디","p":"270.5"},{"n":"글레이셔","p":"270"},{"n":"블랙","p":"270"},{"n":"실버","p":"270"}]},"badges":["개봉 비활성 -1","택배도착단가"]},{"cat":"apple","name":"아이폰17 PRO","cap":"256G","open":{"colors":[{"n":"오렌지","p":"123"},{"n":"블루","p":"124"},{"n":"실버","p":"125.5"}]},"sealed":{"base":null,"colors":[{"n":"오렌지","p":"133"},{"n":"블루","p":"135"},{"n":"실버","p":"141"}]},"badges":["개봉 비활성 -1","택배도착단가"]},{"cat":"apple","name":"아이폰17 PRO","cap":"512G","open":{"colors":[{"n":"오렌지","p":"140"},{"n":"블루","p":"141"},{"n":"실버","p":"142"}]},"sealed":{"base":null,"colors":[{"n":"오렌지","p":"160"},{"n":"블루","p":"164"},{"n":"실버","p":"167"}]},"badges":["개봉 비활성 -1","택배도착단가"]},{"cat":"apple","name":"아이폰17 PRO","cap":"1T","open":{"colors":[{"n":"오렌지","p":"158"},{"n":"블루","p":"159"},{"n":"실버","p":"160"}]},"sealed":{"base":null,"colors":[{"n":"오렌지","p":"180"},{"n":"블루","p":"181"},{"n":"실버","p":"183"}]},"badges":["개봉 비활성 -1","택배도착단가"]},{"cat":"apple","name":"아이폰17 PRO MAX","cap":"256G","open":{"colors":[{"n":"오렌지","p":"142"},{"n":"블루","p":"143"},{"n":"실버","p":"146"}]},"sealed":{"base":null,"colors":[{"n":"오렌지","p":"153.5"},{"n":"블루","p":"154"},{"n":"실버","p":"162.5"}]},"badges":["개봉 비활성 -1","택배도착단가"]},{"cat":"apple","name":"아이폰17 PRO MAX","cap":"512G","open":{"colors":[{"n":"오렌지","p":"158.5"},{"n":"블루","p":"159.5"},{"n":"실버","p":"160.5"}]},"sealed":{"base":null,"colors":[{"n":"오렌지","p":"171"},{"n":"블루","p":"176"},{"n":"실버","p":"182"}]},"badges":["개봉 비활성 -1","택배도착단가"]},{"cat":"apple","name":"아이폰17 PRO MAX","cap":"1T","open":{"colors":[{"n":"오렌지","p":"171"},{"n":"블루","p":"172.5"},{"n":"실버","p":"173.5"}]},"sealed":{"base":null,"colors":[{"n":"오렌지","p":"202"},{"n":"블루","p":"203"},{"n":"실버","p":"205"}]},"badges":["개봉 비활성 -1","택배도착단가"]},{"cat":"apple","name":"아이폰17","cap":"256G","open":{"base":"92.5"},"sealed":{"base":"108.5","colors":[{"n":"블랙","p":"107.5"},{"n":"화이트","p":"107"}]},"badges":["개봉 비활성 -1","택배도착단가"]},{"cat":"apple","name":"아이폰17","cap":"512G","open":{"base":"109.5"},"sealed":{"base":"123","colors":[{"n":"화이트","p":"122"}]},"badges":["개봉 비활성 -1","택배도착단가"]},{"cat":"apple","name":"아이폰17 에어","cap":"256G","open":{"base":"91"},"sealed":{"base":"99","colors":[]},"badges":["개봉 비활성 -1","택배도착단가"],"note":"자급제"},{"cat":"apple","name":"아이폰17 에어","cap":"512G","open":{"base":"101"},"sealed":{"base":"109","colors":[]},"badges":["개봉 비활성 -1","택배도착단가"],"note":"자급제"},{"cat":"apple","name":"아이폰17e","cap":"256G","open":{"base":"63"},"sealed":{"base":"71","colors":[]},"badges":["개봉 비활성 -1","택배도착단가"]},{"cat":"apple","name":"아이폰17e","cap":"512G","open":{"base":"79"},"sealed":{"base":"86.5","colors":[]},"badges":["개봉 비활성 -1","택배도착단가"]},{"cat":"samsung","name":"갤럭시 Z Flip8","cap":"256G","open":{"base":"91.5"},"sealed":{"base":"105.5","colors":[]},"badges":["택배도착단가","초기필름 -2"]},{"cat":"samsung","name":"갤럭시 Z Flip8","cap":"512G","open":{"base":"101.5"},"sealed":{"base":"115","colors":[]},"badges":["택배도착단가","초기필름 -2"]},{"cat":"samsung","name":"갤럭시 Z Flip7","cap":"256G","open":{"base":"70"},"sealed":{"base":"80.5","colors":[]},"badges":["택배도착단가","초기필름 -1","레드 +1"]},{"cat":"samsung","name":"갤럭시 Z Flip7","cap":"512G","open":{"base":"78"},"sealed":{"base":"89","colors":[]},"badges":["택배도착단가","초기필름 -1"]},{"cat":"samsung","name":"갤럭시 Z Flip7 FE","cap":"","open":{"base":"56.5"},"sealed":{"base":"66","colors":[]},"badges":["택배도착단가","초기필름 -1"]},{"cat":"samsung","name":"갤럭시 Fold8 와이드","cap":"256G","open":{"base":"144.5"},"sealed":{"base":"151.5","colors":[]},"badges":["택배도착단가","초기필름 -2"]},{"cat":"samsung","name":"갤럭시 Fold8 와이드","cap":"512G","open":{"base":"162"},"sealed":{"base":"170.5","colors":[]},"badges":["택배도착단가","초기필름 -2"]},{"cat":"samsung","name":"갤럭시 Fold8 울트라","cap":"256G","open":{"base":"158"},"sealed":{"base":"171.5","colors":[]},"badges":["택배도착단가","초기필름 -2"]},{"cat":"samsung","name":"갤럭시 Fold8 울트라","cap":"512G","open":{"base":"167"},"sealed":{"base":"182.5","colors":[]},"badges":["택배도착단가","초기필름 -2"]},{"cat":"samsung","name":"갤럭시 Fold7","cap":"256G","open":{"base":"116.5"},"sealed":{"base":"126","colors":[]},"badges":["택배도착단가","초기필름 -1"]},{"cat":"samsung","name":"갤럭시 Fold7","cap":"512G","open":{"base":"127.5"},"sealed":{"base":"136","colors":[]},"badges":["택배도착단가","초기필름 -1"]},{"cat":"samsung","name":"갤럭시S26","cap":"256G","open":{"base":"67"},"sealed":{"base":"74","colors":[]},"badges":["택배도착단가","초기필름 -1","블루 -1 / 화이트 -1"]},{"cat":"samsung","name":"갤럭시S26","cap":"512G","open":{"base":"78"},"sealed":{"base":"88","colors":[]},"badges":["택배도착단가","초기필름 -1","블루 -1 / 화이트 -1"]},{"cat":"samsung","name":"갤럭시S26+","cap":"256G","open":{"base":"84.5"},"sealed":{"base":"96.5","colors":[]},"badges":["택배도착단가","초기필름 -1"]},{"cat":"samsung","name":"갤럭시S26+","cap":"512G","open":{"base":"92"},"sealed":{"base":"105","colors":[]},"badges":["택배도착단가","초기필름 -1"]},{"cat":"samsung","name":"갤럭시S26 Ultra","cap":"256G","open":{"base":"111","colors":[{"n":"화이트","p":"109"}]},"sealed":{"base":null,"colors":[{"n":"블랙","p":"125.5"},{"n":"블루","p":"125.5"},{"n":"바이올렛","p":"125.5"},{"n":"화이트","p":"121.5"}]},"badges":["택배도착단가","초기필름 -1"]},{"cat":"samsung","name":"갤럭시S26 Ultra","cap":"512G","open":{"base":"122","colors":[{"n":"화이트","p":"120"}]},"sealed":{"base":null,"colors":[{"n":"블랙","p":"144.5"},{"n":"블루","p":"144"},{"n":"바이올렛","p":"143.5"},{"n":"화이트","p":"140"}]},"badges":["택배도착단가","초기필름 -1"]},{"cat":"samsung","name":"갤럭시S26 FE","cap":"","open":{"base":"63"},"sealed":{"base":"68.5","colors":[]},"badges":["택배도착단가","초기필름 -1"]},{"cat":"samsung","name":"갤럭시S25","cap":"256G","open":{"base":"58.5"},"sealed":{"base":"69","colors":[]},"badges":["초기필름 -1"]},{"cat":"samsung","name":"갤럭시S25","cap":"512G","open":{"base":"66"},"sealed":{"base":"77","colors":[]},"badges":["초기필름 -1"]},{"cat":"samsung","name":"갤럭시S25+","cap":"256G","open":{"base":"70"},"sealed":{"base":"81.5","colors":[]},"badges":["초기필름 -1"]},{"cat":"samsung","name":"갤럭시S25+","cap":"512G","open":{"base":"78"},"sealed":{"base":"87","colors":[]},"badges":["초기필름 -1"]},{"cat":"samsung","name":"갤럭시S25 Ultra","cap":"256G","open":{"base":"97"},"sealed":{"base":"108","colors":[]},"badges":["초기필름 -1","화이트 -2"]},{"cat":"samsung","name":"갤럭시S25 Ultra","cap":"512G","open":{"base":"106.5"},"sealed":{"base":"118.5","colors":[]},"badges":["초기필름 -1","화이트 -2"]},{"cat":"samsung","name":"갤럭시S25 엣지","cap":"256G","open":{"base":"52"},"sealed":{"base":"60","colors":[]},"badges":["초기필름 -1"]},{"cat":"samsung","name":"갤럭시S25 엣지","cap":"512G","open":{"base":"59.5"},"sealed":{"base":"67","colors":[]},"badges":["초기필름 -1"]},{"cat":"samsung","name":"갤럭시S25 FE","cap":"","open":{"base":"54"},"sealed":{"base":"60","colors":[]},"badges":["초기필름 -1"]},{"cat":"low","name":"","cap":"","open":{"base":"16"},"sealed":{"base":"18.5","colors":[]},"badges":["초기필름 -1","옐로우 -1"],"code":"A155"},{"cat":"low","name":"","cap":"","open":{"base":"16.5"},"sealed":{"base":"18.5","colors":[]},"badges":["초기필름 -1"],"code":"A156"},{"cat":"low","name":"","cap":"","open":{"base":"17"},"sealed":{"base":"20","colors":[]},"badges":["초기필름 -1"],"code":"A165"},{"cat":"low","name":"","cap":"","open":{"base":"17.5"},"sealed":{"base":"21","colors":[]},"badges":["초기필름 -1"],"code":"A166"},{"cat":"low","name":"","cap":"","open":{"base":"20.5"},"sealed":{"base":"25","colors":[]},"badges":["초기필름 -1"],"code":"A175","sub":[{"label":"키즈","open":"17","sealed":"19"}]},{"cat":"low","name":"","cap":"","open":{"base":"22"},"sealed":{"base":"27","colors":[]},"badges":["초기필름 -1"],"code":"A176"},{"cat":"low","name":"","cap":"","open":{"base":"24.5"},"sealed":{"base":"28","colors":[]},"badges":["초기필름 -1"],"code":"A185"},{"cat":"low","name":"","cap":"","open":{"base":"29"},"sealed":{"base":"33","colors":[]},"badges":["초기필름 -1"],"code":"A276"},{"cat":"low","name":"","cap":"","open":{"base":"28.5"},"sealed":{"base":"33","colors":[]},"badges":["초기필름 -1"],"code":"A356"},{"cat":"low","name":"","cap":"","open":{"base":"28"},"sealed":{"base":"34","colors":[]},"badges":["초기필름 -1"],"code":"A366"},{"cat":"low","name":"","cap":"","open":{"base":"34"},"sealed":{"base":"39","colors":[]},"badges":["초기필름 -1"],"code":"A376"},{"cat":"low","name":"","cap":"","open":{"base":"30"},"sealed":{"base":"33.5","colors":[]},"badges":["초기필름 -1"],"code":"A546"},{"cat":"low","name":"","cap":"","open":{"base":"32.5"},"sealed":{"base":"37","colors":[]},"badges":["초기필름 -1"],"code":"A556"},{"cat":"low","name":"","cap":"","open":{"base":"34.5"},"sealed":{"base":"39","colors":[]},"badges":["초기필름 -1"],"code":"A566"},{"cat":"low","name":"","cap":"","open":{"base":"40"},"sealed":{"base":"46.5","colors":[]},"badges":["초기필름 -1"],"code":"A576"},{"cat":"low","name":"","cap":"","open":{"base":"13"},"sealed":{"base":"16","colors":[]},"badges":["초기필름 -2"],"code":"M140"},{"cat":"low","name":"","cap":"","open":{"base":"16"},"sealed":{"base":"19","colors":[]},"badges":["초기필름 -1"],"code":"M156"},{"cat":"low","name":"","cap":"","open":{"base":"18.5"},"sealed":{"base":"22","colors":[]},"badges":["초기필름 -1"],"code":"M166"},{"cat":"low","name":"","cap":"","open":{"base":"23.5"},"sealed":{"base":"27.5","colors":[]},"badges":["초기필름 -1"],"code":"M176"},{"cat":"low","name":"","cap":"","open":{"base":"19"},"sealed":{"base":"23","colors":[]},"badges":["초기필름 -1"],"code":"M366"},{"cat":"low","name":"","cap":"","open":{"base":"16"},"sealed":{"base":"18.5","colors":[]},"badges":["초기필름 -1"],"code":"M446"},{"cat":"tablet","name":"","cap":"","sealed":{"base":"19","colors":[]},"code":"X115"},{"cat":"tablet","name":"","cap":"","open":{"base":"20.5"},"sealed":{"base":"24.5","colors":[]},"code":"X210"},{"cat":"tablet","name":"","cap":"","open":{"base":"20.5"},"sealed":{"base":"24.5","colors":[]},"code":"X216"},{"cat":"tablet","name":"","cap":"","open":{"base":"25.5"},"sealed":{"base":"29","colors":[]},"code":"X230"},{"cat":"tablet","name":"","cap":"","open":{"base":"25.5"},"sealed":{"base":"29.2","colors":[]},"code":"X236"},{"cat":"tablet","name":"","cap":"","open":{"base":"45"},"sealed":{"base":"52","colors":[]},"code":"X610"},{"cat":"tablet","name":"패드11세대","cap":"128G","open":{"base":"42"},"sealed":{"base":"52","colors":[]}},{"cat":"tablet","name":"패드11세대","cap":"256G","open":{"base":"48"},"sealed":{"base":"58","colors":[]}},{"cat":"wearable","name":"버즈3","cap":"","sealed":{"base":"12.5","colors":[]},"code":"R530"},{"cat":"wearable","name":"버즈3프로","cap":"","sealed":{"base":"17.5","colors":[]},"code":"R630"},{"cat":"wearable","name":"버즈3FE","cap":"","sealed":{"base":"10.5","colors":[]},"code":"R420"},{"cat":"wearable","name":"버즈4","cap":"","sealed":{"base":"17.7","colors":[]},"code":"R540"},{"cat":"wearable","name":"버즈4프로","cap":"","sealed":{"base":"25.5","colors":[]},"code":"R640"},{"cat":"wearable","name":"","cap":"","open":{"base":"13"},"sealed":{"base":null,"colors":[{"n":"크림","p":"17.5"},{"n":"그린","p":"17"}]},"code":"L300.L305"},{"cat":"wearable","name":"","cap":"","open":{"base":"13.5"},"sealed":{"base":null,"colors":[{"n":"실버","p":"18.5"},{"n":"그린","p":"18"}]},"code":"L310.L315"},{"cat":"wearable","name":"","cap":"","open":{"base":"13.5"},"sealed":{"base":null,"colors":[{"n":"실버","p":"18.5"},{"n":"블랙","p":"18.5"}]},"code":"L320.L325"},{"cat":"wearable","name":"","cap":"","open":{"base":"17.5"},"sealed":{"base":null,"colors":[{"n":"실버","p":"23"},{"n":"블랙","p":"23"}]},"code":"L330.L335"},{"cat":"wearable","name":"","cap":"","open":{"base":"17.5"},"sealed":{"base":null,"colors":[{"n":"크림","p":"21.8"},{"n":"블랙","p":"21.8"}]},"code":"L340.L345"},{"cat":"wearable","name":"","cap":"","open":{"base":"23"},"sealed":{"base":"28.5","colors":[]},"code":"L350.L355"},{"cat":"wearable","name":"","cap":"","open":{"base":"23.5"},"sealed":{"base":null,"colors":[{"n":"화이트","p":"28.5"},{"n":"블랙","p":"30.5"}]},"code":"L500.L505"},{"cat":"wearable","name":"","cap":"","open":{"base":"32"},"sealed":{"base":null,"colors":[{"n":"블루","p":"39"},{"n":"실버","p":"39"},{"n":"그레이","p":"38.5"},{"n":"화이트","p":"37"}]},"badges":["32G  -7"],"code":"L705(64G)"},{"cat":"wearable","name":"","cap":"","open":{"base":"39.5"},"sealed":{"base":"46","colors":[]},"code":"L715"},{"cat":"wearable","name":"애플워치 SE3 40mm","cap":"","sealed":{"base":null,"colors":[{"n":"스타","p":"24"},{"n":"블랙","p":"22"}]}},{"cat":"wearable","name":"애플워치 SE3 44mm","cap":"","sealed":{"base":null,"colors":[{"n":"스타","p":"23.5"},{"n":"블랙","p":"26.5"}]}},{"cat":"wearable","name":"에어팟4","cap":"","sealed":{"base":"12.4","colors":[]},"badges":["26년 제품"]},{"cat":"wearable","name":"에어팟4(ANC)","cap":"","sealed":{"base":"14.7","colors":[]},"badges":["26년 제품"]},{"cat":"wearable","name":"에어팟5","cap":"","sealed":{"base":"15.8","colors":[]}},{"cat":"wearable","name":"에어팟5(무선충전)","cap":"","sealed":{"base":"18","colors":[]}},{"cat":"wearable","name":"에어팟프로3","cap":"","sealed":{"base":"25","colors":[]},"badges":["26년 제품"]},{"cat":"wearable","name":"에어팟맥스2","cap":"","sealed":{"base":"46.5","colors":[{"n":"블랙","p":"44"}]}}],"rules":{"iphone":["완충  3~5회 -5","활성  20일~45일 -5"],"samsung":["30만원 이상 기종 개통 1개월 이상 -1  /  2~3개월 -3","30만원 이하 기종 개통 3개월 이상 -0.5  /  4~6개월 -1"],"common":["플립.폴드.S시리즈 최초통화 1개월 이내만 매입","아이폰 활성 2개월 / 삼성.LG 6개월 이상 매입불가","테블릿 속지 필수"]},"store":{"name":"모바일 GSM","addr":"서울 구로구 새말로 97 신도림 테크노마트 9층 77번 기둥","hours":"오전 10시 30분 ~ 오후 8시","tel":"010-3772-6884","greeting":"한대 한대 소중히 받겠습니다."},"notes":{"top":"휴대폰 대출 / 사용제한 / 분실 / 매입불가","foot":["단가표에 없는 기종은 문의 주세요","법적인 문제가 있는 제품은 절대 매입하지 않습니다"]}};
+
+const GSM_CAT_LABEL = { apple: '애플', samsung: '삼성', low: '삼성저가', tablet: '태블릿', wearable: '웨어러블' };
+let activeGsm = sessionStorage.getItem('gsmCat') || 'all';
+let gsmLimit = 40;
+
+/* 용량 비교용 숫자: '256G' → 256, '1T' → 1024 */
+function gsmCapVal(cap) {
+  const m = String(cap || '').toUpperCase().match(/(\d+(?:\.\d+)?)\s*(TB|T|GB|G)?/);
+  if (!m) return 0;
+  let n = parseFloat(m[1]);
+  if (m[2] === 'TB' || m[2] === 'T') n *= 1024;
+  return n;
+}
+
+/* 표기 차이를 없앤 기종 키:
+   '아이폰17 PRO' == '아이폰 17 PRO', '갤럭시 Z 플립 8' == '갤럭시 Z Flip8',
+   '갤럭시S26+' == '갤럭시 S26 플러스', '아이폰17 에어' == '아이폰 17 AIR' */
+function gsmModelKey(model) {
+  let m = String(model || '').toUpperCase();
+  m = m.replace(/자급제/g, ' ').replace(/\([^)]*\)/g, ' ');
+  m = m.replace(/아이폰|IPHONE/g, 'IP').replace(/갤럭시|GALAXY/g, ' ');
+  m = m.replace(/에어/g, 'AIR').replace(/울트라/g, 'ULTRA').replace(/플러스/g, 'PLUS').replace(/엣지/g, 'EDGE');
+  m = m.replace(/폴드/g, 'FOLD').replace(/플립/g, 'FLIP');
+  m = m.replace(/\+/g, 'PLUS');
+  m = m.replace(/[^0-9A-Z가-힣]/g, '');
+  m = m.replace(/^Z/, '');
+  return m;
+}
+
+function gsmName(it) {
+  const base = it.name || it.code || '';
+  return it.code && it.name ? base + ' (' + it.code + ')' : base;
+}
+
+function gsmBadgeClass(b) {
+  if (/택배도착단가/.test(b)) return 'ship';
+  const hasMinus = /-\s*\d/.test(b);
+  const hasPlus = /\+\s*\d/.test(b);
+  if (hasPlus && !hasMinus) return 'plus';
+  if (hasMinus) return 'minus';
+  return '';
+}
+
+/* 개봉/미개봉 한 칸: 기본가 + 색상별 가격 */
+function gsmColHtml(label, block, cls) {
+  if (!block) return '';
+  const colors = block.colors || [];
+  if (!block.base && !colors.length) return '';
+  const main = block.base ? `<div class="gsm-main">${block.base}</div>` : '';
+  const list = colors.length
+    ? `<ul class="gsm-colors">${colors.map(c => `<li>${c.n || '기본'}<b>${c.p || '–'}</b></li>`).join('')}</ul>`
+    : '';
+  return `<div class="gsm-col ${cls}"><div class="gsm-col-head">${label}</div>${main}${list}</div>`;
+}
+
+function gsmCardHtml(it) {
+  const open = it.open || null;
+  const sealed = it.sealed || null;
+  const cols = gsmColHtml('개봉', open, 'open') + gsmColHtml('미개봉', sealed, 'sealed');
+  const one = (open && sealed) ? '' : ' one';
+  const badges = (it.badges || []).map(b => `<span class="gsm-badge ${gsmBadgeClass(b)}">${b}</span>`).join('');
+  const note = it.note ? `<span class="gsm-badge">${it.note}</span>` : '';
+  const subs = (it.sub || []).map(s =>
+    `<div class="gsm-sub">${s.label} · 개봉 ${s.open || '–'} / 미개봉 ${s.sealed || '–'}</div>`).join('');
+  const cap = it.cap ? `<span class="gsm-cap">${it.cap}</span>` : '';
+  return `<div class="gsm-card">
+    <div class="gsm-card-head">
+      <div class="gsm-model">${gsmName(it)}${cap}</div>
+      <span class="gsm-cat-tag">${GSM_CAT_LABEL[it.cat] || ''}</span>
+    </div>
+    <div class="gsm-prices${one}">${cols}</div>
+    ${badges || note ? `<div class="gsm-badges">${badges}${note}</div>` : ''}
+    ${subs}
+  </div>`;
+}
+
+/* 검색: 기존 searchTokens 규칙을 그대로 쓰되,
+   ① 붙여 쓴 기종명(fold8·a155)은 글자와 숫자를 나눠 두고
+   ② '에어팟'은 규칙상 'air'+'팟'으로 갈라지므로 AIRPODS로 바꿔 한 토막으로 찾는다. */
+function gsmQueryTokens(q) {
+  return searchTokens(String(q || '').replace(/에어팟/g, 'AIRPODS '));
+}
+
+function gsmSearchIndex(it) {
+  if (it.sWords) return it;
+  const words = [];
+  const model = [];
+  const pushTo = (arr, w) => { if (w && arr.indexOf(w) < 0) arr.push(w); };
+  const addText = (text, isModel) => {
+    const toks = searchTokens(String(text || '').replace(/에어팟/g, 'AIRPODS '));
+    toks.forEach(w => {
+      pushTo(words, w);
+      if (isModel) pushTo(model, w);
+      const m = w.match(/^([a-z]+|[가-힣]+)(\d+)$/);
+      if (m) {
+        pushTo(words, m[1]); pushTo(words, m[2]);
+      }
+      const m2 = w.match(/^(\d+)(gb|tb|g|t)$/);
+      if (m2) {
+        pushTo(words, m2[1]); pushTo(words, m2[2]);
+      }
+    });
+  };
+  addText(it.name, true);
+  addText(it.code, true);
+  addText(it.cap, true);
+  const cm = String(it.cap || '').toUpperCase().match(/^(\d+)(G|T)$/);
+  if (cm) {
+    // 용량 표기 차이('256G' ↔ '256GB')를 검색에서 맞춰 준다
+    pushTo(words, cm[1] + (cm[2] === 'G' ? 'gb' : 'tb'));
+  }
+  addText(it.note, false);
+  (it.badges || []).forEach(b => addText(b, false));
+  (it.sub || []).forEach(s => addText(s.label, false));
+  it.sWords = words;
+  it.sModel = model;
+  it.sCompact = words.join('');
+  it.sCompactAlt = compactAltOf(it.sCompact);
+  it.sCore = model.filter(w => w !== 'ip' && !/^\d+(gb|tb|g|t)?$/.test(w)).join('');
+  return it;
+}
+
+function gsmHit(tok, it) {
+  gsmSearchIndex(it);
+  return tokHitsWords(tok, it.sWords, it.sCompact, it.sCompactAlt);
+}
+
+function gsmRank(it, qtokens, qcompact) {
+  gsmSearchIndex(it);
+  if (!qtokens.length) return 0;
+  if (it.sCore === qcompact) return 0;
+  if (qcompact.length >= 3 && it.sCore.indexOf(qcompact) === 0) return 1;
+  return qtokens.every(tok => it.sModel.indexOf(tok) >= 0) ? 2 : 3;
+}
+
+function gsmFiltered(qRaw) {
+  const qtokens = gsmQueryTokens(qRaw);
+  const qcompact = qtokens.join('');
+  let list = GSM_DATA.items.filter(it => {
+    if (activeGsm !== 'all' && it.cat !== activeGsm) return false;
+    return qtokens.every(tok => gsmHit(tok, it));
+  });
+  if (qtokens.length) {
+    list = list.map((it, idx) => ({ it, idx, rank: gsmRank(it, qtokens, qcompact) }))
+      .sort((a, b) => (a.rank - b.rank)
+        || ((a.it.sModel || []).length - (b.it.sModel || []).length)
+        || (a.idx - b.idx))
+      .map(x => x.it);
+  }
+  return list;
+}
+
+function renderGsm() {
+  const qRaw = qEl.value.trim();
+  const list = gsmFiltered(qRaw);
+  const countEl = document.getElementById('gsmCount');
+  if (countEl) {
+    countEl.textContent = `총 ${list.length}개 항목 · 12월 15일 기준`
+      + (activeGsm === 'all' ? '' : ` · ${GSM_CAT_LABEL[activeGsm]}`)
+      + (qRaw ? ` · “${qRaw}”` : '');
+  }
+  const box = document.getElementById('gsmList');
+  if (!box) return;
+  const slice = list.slice(0, gsmLimit);
+  box.innerHTML = slice.length
+    ? slice.map(gsmCardHtml).join('')
+    : `<div class="empty">조건에 맞는 GSM 항목이 없어요.<br>단가표에 없는 기종은 매장(<a href="tel:010-3772-6884">010-3772-6884</a>)에 문의하세요.</div>`;
+  const more = document.getElementById('gsmMore');
+  if (more) {
+    if (list.length > gsmLimit) {
+      more.style.display = 'block';
+      more.textContent = `더 보기 (${list.length - gsmLimit}개 남음)`;
+    } else {
+      more.style.display = 'none';
+    }
+  }
+}
+
+/* 비교 카드에 함께 보여줄 GSM 항목 찾기 (모델명+용량, 삼성 A·M은 모델코드) */
+let GSM_INDEX = null;
+function gsmIndex() {
+  if (GSM_INDEX) return GSM_INDEX;
+  const byModel = new Map();
+  const byCode = new Map();
+  GSM_DATA.items.forEach(it => {
+    const mk = gsmModelKey(it.name);
+    if (mk) {
+      if (!byModel.has(mk)) byModel.set(mk, []);
+      byModel.get(mk).push(it);
+    }
+    const cm = String(it.code || '').toUpperCase().match(/([A-Z]\d{3,4})/);
+    if (cm) {
+      if (!byCode.has(cm[1])) byCode.set(cm[1], []);
+      byCode.get(cm[1]).push(it);
+    }
+  });
+  GSM_INDEX = { byModel, byCode };
+  return GSM_INDEX;
+}
+
+function gsmMatches(entry) {
+  const idx = gsmIndex();
+  const out = [];
+  const seen = new Set();
+  const add = (it) => { if (!seen.has(it)) { seen.add(it); out.push(it); } };
+  const codes = new Set();
+  const pushCode = (v) => {
+    const m = String(v || '').toUpperCase().match(/([A-Z]\d{3,4})/);
+    if (m) codes.add(m[1]);
+  };
+  pushCode(entry.code);
+  (entry.rows || []).forEach(r => pushCode(r.item.code));
+
+  if (entry.cat === 'galaxy_a') {
+    // A·M 시리즈는 모델명 표기가 업체마다 달라 모델코드로 맞춘다
+    codes.forEach(c => (idx.byCode.get(c) || []).forEach(add));
+  } else {
+    const keys = new Set();
+    (entry.rows || []).forEach(r => keys.add(gsmModelKey(r.item.model)));
+    if (entry.vision) keys.add(gsmModelKey(entry.vision.model));
+    keys.forEach(k => (idx.byModel.get(k) || []).forEach(add));
+  }
+
+  // 용량이 다르면 섞지 않는다 (아이폰 17 PRO 256GB 카드에 512G가 붙지 않도록)
+  // 비교 카드는 용량이 합쳐진 줄(r.cap = '256GB/512GB')이나 capList로 두 용량을 함께 가질 수 있다
+  const caps = new Set();
+  const addCap = (v) => {
+    String(v || '').split('/').forEach(part => {
+      const n = gsmCapVal(part);
+      if (n) caps.add(n);
+    });
+  };
+  (entry.rows || []).forEach(r => { addCap(r.item.cap); addCap(r.cap); });
+  if (entry.vision) addCap(entry.vision.cap);
+  (entry.capList || []).forEach(addCap);
+  return out.filter(it => !it.cap || !caps.size || caps.has(gsmCapVal(it.cap)));
+}
+
+function gsmPriceText(block) {
+  if (!block) return '';
+  const parts = [];
+  if (block.base) parts.push(block.base);
+  (block.colors || []).forEach(c => parts.push((c.n || '') + c.p));
+  return parts.join(' · ');
+}
+
+function gsmBoxSeg(label, block) {
+  if (!block) return '';
+  const val = gsmPriceText(block);
+  if (!val) return '';
+  return `<span class="gsm-seg"><em>${label}</em>${val}</span>`;
+}
+
+function gsmCompareHtml(entry) {
+  const rows = gsmMatches(entry);
+  if (!rows.length) return '';
+  const sorted = rows.slice().sort((a, b) => gsmCapVal(b.cap) - gsmCapVal(a.cap));
+  const lines = sorted.map(it => {
+    const subs = (it.sub || []).map(s =>
+      `<span class="gsm-seg sub"><em>${s.label}</em>개봉 ${s.open || '–'} · 미개봉 ${s.sealed || '–'}</span>`).join('');
+    const cap = it.cap ? `<span class="gsm-line-cap">${it.cap}</span>` : '';
+    return `<div class="gsm-line">${cap}${gsmBoxSeg('개봉', it.open)}${gsmBoxSeg('미개봉', it.sealed)}${subs}</div>`;
+  }).join('');
+  const badgeSeen = [];
+  sorted.forEach(it => (it.badges || []).forEach(b => { if (badgeSeen.indexOf(b) < 0) badgeSeen.push(b); }));
+  const badgeLine = badgeSeen.length ? `<div class="gsm-box-badges">${badgeSeen.join(' · ')}</div>` : '';
+  // '전용 탭 →' 누르면 이 기종만 보이도록 검색어를 채운다
+  const first = (entry.rows[0] && entry.rows[0].item) || null;
+  let target = String((first && first.model) || entry.title || '');
+  if (entry.cat === 'galaxy_a' && entry.code) {
+    target = String(entry.code).replace(/\s*\(.*$/, '');
+  } else {
+    const caps = (entry.capList && entry.capList.length)
+      ? entry.capList
+      : (first && first.cap ? [first.cap] : []);
+    if (caps.length === 1) target = (target + ' ' + caps[0]).trim();
+  }
+  target = target.replace(/'/g, "\\'");
+  return `<div class="gsm-box">
+    <div class="gsm-box-head">
+      <span class="gsm-box-label">📦 GSM 가개통/미개봉</span>
+      <button type="button" class="gsm-hint-btn" onclick="openGsmFor('${target}')">전용 탭 →</button>
+    </div>
+    ${lines}
+    ${badgeLine}
+  </div>`;
+}
+
+/* 비교 탭에서 검색했을 때 GSM에도 몇 건 있는지 */
+function gsmCountFor(qRaw) {
+  const qtokens = gsmQueryTokens(qRaw);
+  if (!qtokens.length) return 0;
+  return GSM_DATA.items.filter(it => qtokens.every(tok => gsmHit(tok, it))).length;
+}
+
+function openGsmFor(name) {
+  qEl.value = name || '';
+  qClear.style.display = qEl.value ? 'block' : 'none';
+  gsmLimit = 40;
+  switchTab('gsm');
+}
+
+function renderGsmHint(qtokens, qRaw) {
+  const el = document.getElementById('gsmHint');
+  if (!el) return;
+  const n = qtokens.length ? gsmCountFor(qRaw) : 0;
+  if (n) {
+    el.style.display = 'flex';
+    el.innerHTML = `<span>📦 GSM 가개통에 <b>${n}건</b> 있어요</span>`
+      + `<button type="button" class="gsm-hint-btn" onclick="switchTab('gsm')">GSM 탭 보기 →</button>`;
+  } else {
+    el.style.display = 'none';
+  }
+}
+
+
 const qEl = document.getElementById('q');
 const qClear = document.getElementById('qClear');
 
@@ -1531,6 +2126,7 @@ function renderCompare() {
 
   const invItemCount = filtered.filter(it => (it.rows || []).some(r => gradeInversions(r.item).length)).length;
   document.getElementById('compareCount').textContent = `총 ${filtered.length}개 기종` + (invItemCount ? ` · ⚠ 원본 역전 ${invItemCount}건` : '');
+  renderGsmHint(qtokens, qRaw);
   const grid = document.getElementById('compareGrid');
   const slice = filtered.slice(0, compareLimit);
 
@@ -1677,6 +2273,7 @@ function renderCompare() {
       if (rowVendors.indexOf('sm') >= 0) bits.push('SM 배터리무관(B+▼)');
       if (bits.length) bNote = `<div class="b-note">B = ${bits.join(' · ')} 단가 (원본 4번째 칸)</div>`;
     }
+    const gsmHtml = gsmCompareHtml(item);
     const safeKey = item.key.replace(/'/g, "\\'");
 
     const subBits = [];
@@ -1696,6 +2293,7 @@ function renderCompare() {
         </div>
       </div>
       ${jmHtml}
+      ${gsmHtml}
       ${rows.length ? `<table class="v-table">
         <thead>
           <tr><th>판매처</th><th>A급(마진)</th><th>A-급</th><th>B+급</th><th title="원본 4번째 단가 열 — 초이스 아이폰은 B+ 배터리미달, SM 아이폰은 배터리무관(B+▼), 그 외는 B급">B급</th><th>액파·통(마진)</th></tr>
@@ -1932,6 +2530,7 @@ async function mtLive(btn, pet) {
 function renderActive() {
   if (activeTab === 'compare') renderCompare();
   else if (activeTab === 'vendors') renderVendor();
+  else if (activeTab === 'gsm') renderGsm();
   else if (activeTab === 'mintit') renderMintit();
 }
 
@@ -1941,12 +2540,17 @@ function switchTab(tab) {
   document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
   document.getElementById('compareView').style.display = tab === 'compare' ? 'block' : 'none';
   document.getElementById('vendorsView').style.display = tab === 'vendors' ? 'block' : 'none';
+  document.getElementById('gsmView').style.display = tab === 'gsm' ? 'block' : 'none';
   document.getElementById('mintitView').style.display = tab === 'mintit' ? 'block' : 'none';
   document.getElementById('checklistView').style.display = tab === 'checklist' ? 'block' : 'none';
   document.getElementById('searchBox').style.display = tab === 'checklist' ? 'none' : 'block';
-  document.getElementById('refreshBar').style.display = tab === 'checklist' ? 'none' : 'flex';
+  document.getElementById('refreshBar').style.display = (tab === 'checklist' || tab === 'gsm') ? 'none' : 'flex';
+  qEl.placeholder = tab === 'gsm'
+    ? 'GSM 검색 (예: 18 pro, 폴드8, 버즈4, 에어팟, a175)'
+    : '기종명 또는 코드 검색 (예: 아이폰 17, S24U, F956)';
   if (tab === 'compare') renderCompare();
   else if (tab === 'vendors') renderVendor();
+  else if (tab === 'gsm') renderGsm();
   else if (tab === 'mintit') renderMintit();
 }
 
@@ -1984,6 +2588,21 @@ document.querySelectorAll('#catChips .chip').forEach(c => {
     renderCompare();
   });
 });
+document.querySelectorAll('#gsmChips .chip').forEach(c => {
+  c.classList.toggle('active', c.dataset.g === activeGsm);
+  c.addEventListener('click', () => {
+    activeGsm = c.dataset.g;
+    gsmLimit = 40;
+    sessionStorage.setItem('gsmCat', activeGsm);
+    document.querySelectorAll('#gsmChips .chip').forEach(x => x.classList.toggle('active', x === c));
+    renderGsm();
+  });
+});
+document.getElementById('gsmMore').addEventListener('click', () => {
+  gsmLimit += 60;
+  renderGsm();
+});
+
 document.querySelectorAll('#vendorPills .v-pill').forEach(p => {
   p.classList.toggle('active', p.dataset.v === activeVendor);
   p.addEventListener('click', () => {
