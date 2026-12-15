@@ -437,10 +437,10 @@ html, body {
   display: flex;
   flex: 1 1 100%;
   justify-content: flex-start;
-  align-items: baseline;
+  align-items: center;
   flex-wrap: wrap;
   gap: 4px 16px; /* A급·중고를 양끝으로 벌리지 않고 나란히 붙여서 */
-  font-size: 18px;
+  font-size: 17px;
   font-weight: 800;
   line-height: 1.15;
   letter-spacing: -0.01em;
@@ -453,6 +453,28 @@ html, body {
   font-weight: 700;
   color: var(--muted);
   margin-right: 4px;
+}
+/* 중고 가격: 파란 매입가 박스 안에서 A급·수출과 확실히 구분되는 포인트 배지 */
+.jm-vals span.jm-jung {
+  background: var(--jm-accent);
+  color: #fff;
+  padding: 3px 10px;
+  border-radius: 8px;
+  font-size: 20px;
+  font-weight: 900;
+  box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25);
+}
+.jm-vals span.jm-jung em {
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 11.5px;
+  margin-right: 5px;
+}
+@media (prefers-color-scheme: dark) {
+  /* 다크 모드의 --jm-accent는 밝은 하늘색이라 흰 글씨가 묻힌다 → 진한 파랑 배경으로 */
+  .jm-vals span.jm-jung {
+    background: #0369a1;
+    box-shadow: 0 2px 6px rgba(2, 132, 199, 0.45);
+  }
 }
 @media (min-width: 600px) {
   .jm-vals { flex: 0 1 auto; justify-content: flex-end; gap: 18px; }
@@ -710,6 +732,8 @@ html, body {
   border-bottom: 1px solid var(--surface-2);
 }
 .full-table td:first-child { text-align: left; padding-left: 10px; font-weight: 600; }
+/* 업체별 전체표에서도 중고 열이 눈에 띄게 (배지 대신 가벼운 굵기·색 강조) */
+.full-table td.jung-col { color: var(--jm-accent); font-weight: 800; }
 .empty {
   text-align: center;
   padding: 36px 16px;
@@ -2249,7 +2273,7 @@ function renderCompare() {
       <span class="jm-label">📥 비전모바일 매입<span class="jm-unit">만원</span></span>
       <div class="jm-vals mono">
         <span><em>A급</em>${jm.a}</span>
-        <span><em>중고</em>${jm.jung}</span>
+        <span class="jm-jung"><em>중고</em>${jm.jung}</span>
         ${jm.cat !== 'iphone' ? `<span><em>수출</em>${jm.exp}</span>` : ''}
       </div>
       ${jmDedHtml}
@@ -2495,7 +2519,7 @@ function renderVendor() {
       <tbody>${rows.map(r => `<tr>
         <td><b>${r.model}</b>${r.cap ? ' ' + r.cap : ''}${r.code ? `<br><span style="color:var(--muted);font-size:11px">${r.code}</span>` : ''}</td>
         <td class="mono">${r.a}</td>
-        <td class="mono">${r.jung}</td>
+        <td class="mono jung-col">${r.jung}</td>
         <td class="mono">${r.exp}</td>
         <td style="font-size:11px;color:var(--muted)">${r.note || ''}</td>
       </tr>`).join('')}</tbody>
