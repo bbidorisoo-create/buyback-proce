@@ -469,6 +469,23 @@ html, body {
   font-size: 11.5px;
   margin-right: 5px;
 }
+/* 중고 칸이 숫자가 아니라 안내문("액정 볼록 심한 주름 차감 문의")이거나 값이 없을(–) 때는
+   배지 대신 작은 회색 글씨로 둔다 — 강조는 실제 금액에만 */
+.jm-vals span.jm-jung.jm-jung-note {
+  background: transparent;
+  color: var(--muted);
+  padding: 0;
+  border-radius: 0;
+  box-shadow: none;
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: normal;
+  line-height: 1.35;
+}
+.jm-vals span.jm-jung.jm-jung-note em {
+  color: var(--muted);
+  font-size: 11px;
+}
 @media (prefers-color-scheme: dark) {
   /* 다크 모드의 --jm-accent는 밝은 하늘색이라 흰 글씨가 묻힌다 → 진한 파랑 배경으로 */
   .jm-vals span.jm-jung {
@@ -2269,11 +2286,13 @@ function renderCompare() {
       ? `<div class="jm-ded"><span class="jm-ded-label">차감(만원)</span> ${String(jm.note).split('·').map(t => t.trim()).filter(Boolean).join(" <span class='jm-ded-sep'>·</span> ")}</div>`
       : '';
 
+    // 중고 칸이 숫자면 파란 배지로 강조, 안내문·빈값(–)이면 작은 글씨로
+    const jungIsNum = /^[\d.,]+$/.test(String(jm && jm.jung != null ? jm.jung : '').trim());
     const jmHtml = jm ? `<div class="jm-box">
       <span class="jm-label">📥 비전모바일 매입<span class="jm-unit">만원</span></span>
       <div class="jm-vals mono">
         <span><em>A급</em>${jm.a}</span>
-        <span class="jm-jung"><em>중고</em>${jm.jung}</span>
+        <span class="jm-jung${jungIsNum ? '' : ' jm-jung-note'}"><em>중고</em>${jm.jung}</span>
         ${jm.cat !== 'iphone' ? `<span><em>수출</em>${jm.exp}</span>` : ''}
       </div>
       ${jmDedHtml}
