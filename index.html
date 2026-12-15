@@ -1362,6 +1362,10 @@ function searchTokens(str) {
   t = t.replace(/엣지/g, ' edge ').replace(/미니/g, ' mini ').replace(/노트/g, ' note ');
   t = t.replace(/에어/g, ' air ').replace(/라이트/g, ' lite ');
   t = t.replace(/\+/g, ' plus ');
+  // 용량은 숫자와 단위를 나눠 둔다: '512gb' → '512 gb', '1tb' → '1 tb'
+  // (붙여 둔 채로는 '아이폰 16 512gb'의 'ip16512gb'에서 512 앞이 숫자 6이라
+  //  compact 검사에 걸려 '아이폰 16 512' 같은 검색이 그 기종을 놓쳤다)
+  t = t.replace(/(\d+)(gb|tb)\b/g, '$1 $2');
   t = t.replace(/[^0-9a-z가-힣]+/g, ' ');
   return t.split(/\s+/)
     .map(w => w.replace(/^갤+/, ''))   // '갤s24' → 's24'
