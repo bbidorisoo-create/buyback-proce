@@ -430,6 +430,30 @@ html, body {
   color: var(--muted);
   margin-right: 3px;
 }
+/* 비전 매입금액 아래 한 줄: 아이폰 파손 차감(액파·뒷파 등) */
+.jm-ded {
+  flex: 1 0 100%;
+  margin-top: 7px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--border);
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.jm-ded .jm-ded-label {
+  display: inline-block;
+  margin-right: 5px;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #0369a1;
+}
+@media (prefers-color-scheme: dark) {
+  .jm-ded .jm-ded-label { color: #7dd3fc; }
+}
+.jm-ded .jm-ded-sep {
+  margin: 0 4px;
+  opacity: 0.55;
+}
 /* 민팃 ATM 참고 시세 */
 .mt-box {
   background: var(--mtn-bg);
@@ -1562,6 +1586,11 @@ function renderCompare() {
       badge = `<span class="best-badge">A 최고 ${maxA} · ${winners.join('/')}</span>`;
     }
 
+    // 아이폰은 비전 매입금액 바로 아래에 액파·뒷파 등 차감금액을 작게 함께 보여준다
+    const jmDedHtml = (jm && item.cat === 'iphone' && jm.note)
+      ? `<div class="jm-ded"><span class="jm-ded-label">차감(만원)</span> ${String(jm.note).split('·').map(t => t.trim()).filter(Boolean).join("<span class='jm-ded-sep'>·</span>")}</div>`
+      : '';
+
     const jmHtml = jm ? `<div class="jm-box">
       <span class="jm-label">📥 비전모바일 매입</span>
       <div class="jm-vals mono">
@@ -1569,6 +1598,7 @@ function renderCompare() {
         <span><em>중고</em>${jm.jung}</span>
         ${jm.cat !== 'iphone' ? `<span><em>수출</em>${jm.exp}</span>` : ''}
       </div>
+      ${jmDedHtml}
     </div>` : '';
 
     const mtRows = mtSelectRows(item);
@@ -1615,7 +1645,8 @@ function renderCompare() {
     }).join('');
 
     const notes = [];
-    if (jm && jm.note) notes.push(`<span class="v-tag v-vision">비전</span> ${jm.note}`);
+    // 아이폰 비전 차감은 위 jm-box 안에 붙였으니 카드 맨 아래에는 다시 넣지 않는다
+    if (jm && jm.note && item.cat !== 'iphone') notes.push(`<span class="v-tag v-vision">비전</span> ${jm.note}`);
     if (item.lcdSpecial) notes.push(`LCD(작은점·액파무관) 특가: ${item.lcdSpecial}만원 (B+ +2)`);
 
     // 파손 차감 안내: 같은 업체·같은 내용은 한 번만
