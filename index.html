@@ -1139,7 +1139,7 @@ html, body {
     <div class="gsm-banner">
       <div class="gsm-banner-top">
         <span class="gsm-banner-title">📦 GSM 가개통 · 미개봉</span>
-        <span class="gsm-banner-date">12월 15일 단가</span>
+        <span class="gsm-banner-date" id="gsmBannerDate">12월 16일 단가</span>
       </div>
       <div class="gsm-banner-meta">
         신도림 테크노마트 9층 77번 기둥 (서울 구로구 새말로 97)<br>
@@ -1886,12 +1886,22 @@ function gsmFiltered(qRaw) {
   return list;
 }
 
+function gsmDateLabel() {
+  // 기준일은 GSM_DATA.date(예: '12/16')에서 그대로 만든다 — 표를 갱신할 때 문구를 따로 고치지 않도록
+  const m = String(GSM_DATA.date || '').split('/');
+  if (m.length !== 2) return '';
+  return `${Number(m[0])}월 ${Number(m[1])}일`;
+}
+
 function renderGsm() {
   const qRaw = qEl.value.trim();
   const list = gsmFiltered(qRaw);
+  const dateLabel = gsmDateLabel();
+  const bannerDate = document.getElementById('gsmBannerDate');
+  if (bannerDate && dateLabel) bannerDate.textContent = `${dateLabel} 단가`;
   const countEl = document.getElementById('gsmCount');
   if (countEl) {
-    countEl.textContent = `총 ${list.length}개 항목 · 12월 15일 기준`
+    countEl.textContent = `총 ${list.length}개 항목${dateLabel ? ' · ' + dateLabel + ' 기준' : ''}`
       + (activeGsm === 'all' ? '' : ` · ${GSM_CAT_LABEL[activeGsm]}`)
       + (qRaw ? ` · “${qRaw}”` : '');
   }
