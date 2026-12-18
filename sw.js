@@ -1,7 +1,7 @@
 /* 협력용 중고폰 매입가 — Service Worker
    네트워크 우선(network-first): 열 때마다 새 단가표를 먼저 받아오고,
    인터넷이 없을 때만 마지막으로 받아둔 단가표를 보여줍니다. */
-const CACHE = 'buyback-prices-v18';
+const CACHE = 'buyback-prices-v19';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './icon-180.png'];
 
 self.addEventListener('install', (event) => {
