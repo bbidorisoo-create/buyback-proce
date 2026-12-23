@@ -12,10 +12,10 @@
 import sys
 import pathlib
 
-HEAD_ANCHOR = '<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">\n<title>협력용 중고폰 매입가</title>'
+HEAD_ANCHOR = '<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">\n<title>JVM 단가표</title>'
 
 # 원본(단가표 시트)은 매입가 제목 그대로 두고, 패치 결과의 문서 제목만 앱 이름(JVM)으로 바꿉니다.
-HEAD_ADD = HEAD_ANCHOR.replace('<title>협력용 중고폰 매입가</title>', '<title>JVM</title>') + """
+HEAD_ADD = HEAD_ANCHOR.replace('<title>JVM 단가표</title>', '<title>JVM</title>') + """
 <meta name="description" content="협력용 중고폰 매입 단가표">
 <link rel="manifest" href="./manifest.json">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
